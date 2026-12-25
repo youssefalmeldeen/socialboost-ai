@@ -1,0 +1,1361 @@
+{
+  "schema": 1,
+  "version": "2026-12-23",
+  "platforms": {
+    "instagram": {
+      "name": "Instagram",
+      "formats": {
+        "reels": {
+          "label": "Reels",
+          "basis": "official",
+          "verified_on": "2026-12-23",
+          "notes": "Limits come from Meta's publishing API. Meta gives no target bitrate, so the bitrate table is an engineering choice well under its 25 Mbps ceiling.",
+          "sources": [
+            "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media",
+            "https://help.instagram.com/1038071743007909"
+          ],
+          "video": {
+            "width": 1080,
+            "height": 1920,
+            "aspect_min": 0.56,
+            "aspect_max": 1.92,
+            "max_width": 1920,
+            "max_height": 4096,
+            "fps_recommended": 30,
+            "fps_min": 23,
+            "fps_max": 60,
+            "bitrate_kbps": {
+              "480": 2500,
+              "720": 6000,
+              "1080": 12000,
+              "1440": 18000,
+              "2160": 35000
+            },
+            "high_fps_multiplier": 1.5,
+            "max_bitrate_kbps": 25000,
+            "audio_bitrate_kbps": 128,
+            "audio_sample_rate": 48000,
+            "codecs": [
+              "h264",
+              "hevc"
+            ],
+            "preferred_codec": "h264",
+            "containers": [
+              "mp4",
+              "mov"
+            ],
+            "preferred_container": "mp4",
+            "max_size_mb": 300,
+            "min_duration_s": 3,
+            "max_duration_s": 900,
+            "keyframe_seconds": 2,
+            "crf": 18,
+            "hdr": false,
+            "loudness_lufs": -14
+          },
+          "image": {
+            "width": 1080,
+            "height": 1920,
+            "aspect_min": 0.5,
+            "aspect_max": 0.8,
+            "max_width": 4096,
+            "max_height": 4096,
+            "formats": [
+              "jpg"
+            ],
+            "preferred_format": "jpg",
+            "quality": 92,
+            "max_size_mb": 8
+          }
+        },
+        "stories": {
+          "label": "Stories",
+          "basis": "official",
+          "verified_on": "2026-12-23",
+          "notes": "60 seconds and 100 MB are the publishing API limits.",
+          "sources": [
+            "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+          ],
+          "video": {
+            "width": 1080,
+            "height": 1920,
+            "aspect_min": 0.56,
+            "aspect_max": 1.92,
+            "max_width": 1920,
+            "max_height": 4096,
+            "fps_recommended": 30,
+            "fps_min": 23,
+            "fps_max": 60,
+            "bitrate_kbps": {
+              "480": 2500,
+              "720": 6000,
+              "1080": 12000,
+              "1440": 18000,
+              "2160": 35000
+            },
+            "high_fps_multiplier": 1.5,
+            "max_bitrate_kbps": 25000,
+            "audio_bitrate_kbps": 128,
+            "audio_sample_rate": 48000,
+            "codecs": [
+              "h264",
+              "hevc"
+            ],
+            "preferred_codec": "h264",
+            "containers": [
+              "mp4",
+              "mov"
+            ],
+            "preferred_container": "mp4",
+            "max_size_mb": 100,
+            "min_duration_s": 3,
+            "max_duration_s": 60,
+            "keyframe_seconds": 2,
+            "crf": 18,
+            "hdr": false,
+            "loudness_lufs": -14
+          },
+          "image": {
+            "width": 1080,
+            "height": 1920,
+            "aspect_min": 0.5,
+            "aspect_max": 1.92,
+            "max_width": 4096,
+            "max_height": 4096,
+            "formats": [
+              "jpg"
+            ],
+            "preferred_format": "jpg",
+            "quality": 92,
+            "max_size_mb": 8
+          }
+        },
+        "feed": {
+          "label": "Feed",
+          "basis": "official",
+          "verified_on": "2026-12-23",
+          "notes": "Photos wider than 1440 px are scaled down by Instagram. Feed videos are published as Reels, so they use the Reels limits.",
+          "sources": [
+            "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+          ],
+          "video": {
+            "width": 1080,
+            "height": 1350,
+            "aspect_min": 0.8,
+            "aspect_max": 1.92,
+            "max_width": 1920,
+            "max_height": 4096,
+            "fps_recommended": 30,
+            "fps_min": 23,
+            "fps_max": 60,
+            "bitrate_kbps": {
+              "480": 2500,
+              "720": 6000,
+              "1080": 12000,
+              "1440": 18000,
+              "2160": 35000
+            },
+            "high_fps_multiplier": 1.5,
+            "max_bitrate_kbps": 25000,
+            "audio_bitrate_kbps": 128,
+            "audio_sample_rate": 48000,
+            "codecs": [
+              "h264",
+              "hevc"
+            ],
+            "preferred_codec": "h264",
+            "containers": [
+              "mp4",
+              "mov"
+            ],
+            "preferred_container": "mp4",
+            "max_size_mb": 300,
+            "min_duration_s": 3,
+            "max_duration_s": 900,
+            "keyframe_seconds": 2,
+            "crf": 18,
+            "hdr": false,
+            "loudness_lufs": -14
+          },
+          "image": {
+            "width": 1440,
+            "height": 1800,
+            "aspect_min": 0.8,
+            "aspect_max": 1.91,
+            "max_width": 1440,
+            "max_height": 4096,
+            "formats": [
+              "jpg"
+            ],
+            "preferred_format": "jpg",
+            "quality": 92,
+            "max_size_mb": 8
+          }
+        }
+      }
+    },
+    "tiktok": {
+      "name": "TikTok",
+      "formats": {
+        "video": {
+          "label": "Video or photo",
+          "basis": "official",
+          "verified_on": "2026-12-23",
+          "notes": "TikTok allows 10 minutes, but some accounts are limited to 3 or 5. No target bitrate is published, so that table is an engineering choice.",
+          "sources": [
+            "https://developers.tiktok.com/doc/content-posting-api-media-requirements"
+          ],
+          "video": {
+            "width": 1080,
+            "height": 1920,
+            "aspect_min": 0.5,
+            "aspect_max": 1.92,
+            "max_width": 4096,
+            "max_height": 4096,
+            "fps_recommended": 30,
+            "fps_min": 23,
+            "fps_max": 60,
+            "bitrate_kbps": {
+              "480": 2500,
+              "720": 6000,
+              "1080": 12000,
+              "1440": 18000,
+              "2160": 35000
+            },
+            "high_fps_multiplier": 1.5,
+            "max_bitrate_kbps": 25000,
+            "audio_bitrate_kbps": 128,
+            "audio_sample_rate": 48000,
+            "codecs": [
+              "h264",
+              "hevc",
+              "vp9"
+            ],
+            "preferred_codec": "h264",
+            "containers": [
+              "mp4",
+              "mov",
+              "webm"
+            ],
+            "preferred_container": "mp4",
+            "max_size_mb": 4096,
+            "min_duration_s": 0,
+            "max_duration_s": 600,
+            "keyframe_seconds": 2,
+            "crf": 18,
+            "hdr": false,
+            "loudness_lufs": -14
+          },
+          "image": {
+            "width": 1080,
+            "height": 1920,
+            "aspect_min": 0.5,
+            "aspect_max": 1.92,
+            "max_width": 1920,
+            "max_height": 1920,
+            "formats": [
+              "jpg",
+              "webp"
+            ],
+            "preferred_format": "jpg",
+            "quality": 92,
+            "max_size_mb": 20
+          }
+        }
+      }
+    },
+    "facebook": {
+      "name": "Facebook",
+      "formats": {
+        "reels": {
+          "label": "Reels",
+          "basis": "official",
+          "verified_on": "2026-12-23",
+          "notes": "90 seconds is the limit for Reels published through the Pages API. The app may accept longer clips.",
+          "sources": [
+            "https://developers.facebook.com/documentation/video-api/guides/reels-publishing"
+          ],
+          "video": {
+            "width": 1080,
+            "height": 1920,
+            "aspect_min": 0.55,
+            "aspect_max": 0.58,
+            "max_width": 4096,
+            "max_height": 4096,
+            "fps_recommended": 30,
+            "fps_min": 24,
+            "fps_max": 60,
+            "bitrate_kbps": {
+              "480": 2500,
+              "720": 6000,
+              "1080": 12000,
+              "1440": 18000,
+              "2160": 35000
+            },
+            "high_fps_multiplier": 1.5,
+            "max_bitrate_kbps": 25000,
+            "audio_bitrate_kbps": 128,
+            "audio_sample_rate": 48000,
+            "codecs": [
+              "h264",
+              "hevc",
+              "vp9",
+              "av1"
+            ],
+            "preferred_codec": "h264",
+            "containers": [
+              "mp4",
+              "mov"
+            ],
+            "preferred_container": "mp4",
+            "max_size_mb": 4096,
+            "min_duration_s": 3,
+            "max_duration_s": 90,
+            "keyframe_seconds": 2,
+            "crf": 18,
+            "hdr": false,
+            "loudness_lufs": -14
+          },
+          "image": null
+        },
+        "feed": {
+          "label": "Feed",
+          "basis": "practical",
+          "verified_on": "2026-12-23",
+          "notes": "Limits here come from third-party publishing guides, not a Meta specification page.",
+          "sources": [
+            "https://support.sproutsocial.com/hc/en-us/articles/8488491930893",
+            "https://dataeq.com/knowledge-base/facebook-sizing-guide"
+          ],
+          "video": {
+            "width": 1080,
+            "height": 1350,
+            "aspect_min": 0.55,
+            "aspect_max": 1.92,
+            "max_width": 4096,
+            "max_height": 4096,
+            "fps_recommended": 30,
+            "fps_min": 23,
+            "fps_max": 60,
+            "bitrate_kbps": {
+              "480": 2500,
+              "720": 6000,
+              "1080": 12000,
+              "1440": 18000,
+              "2160": 35000
+            },
+            "high_fps_multiplier": 1.5,
+            "max_bitrate_kbps": 25000,
+            "audio_bitrate_kbps": 128,
+            "audio_sample_rate": 48000,
+            "codecs": [
+              "h264",
+              "hevc"
+            ],
+            "preferred_codec": "h264",
+            "containers": [
+              "mp4",
+              "mov"
+            ],
+            "preferred_container": "mp4",
+            "max_size_mb": 3072,
+            "min_duration_s": 0,
+            "max_duration_s": 2700,
+            "keyframe_seconds": 2,
+            "crf": 18,
+            "hdr": false,
+            "loudness_lufs": -14
+          },
+          "image": {
+            "width": 2048,
+            "height": 2560,
+            "aspect_min": 0.5,
+            "aspect_max": 2.0,
+            "max_width": 4096,
+            "max_height": 4096,
+            "formats": [
+              "jpg",
+              "png"
+            ],
+            "preferred_format": "jpg",
+            "quality": 92,
+            "max_size_mb": 10
+          }
+        },
+        "stories": {
+          "label": "Stories",
+          "basis": "official",
+          "verified_on": "2026-12-23",
+          "notes": "Encoding settings come from Meta's Stories API. Reels shared as Stories are limited to 60 seconds. The photo limit comes from a third-party guide.",
+          "sources": [
+            "https://developers.facebook.com/documentation/video-api/page-stories-api",
+            "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+            "https://dataeq.com/knowledge-base/facebook-sizing-guide"
+          ],
+          "video": {
+            "width": 1080,
+            "height": 1920,
+            "aspect_min": 0.55,
+            "aspect_max": 0.58,
+            "max_width": 4096,
+            "max_height": 4096,
+            "fps_recommended": 30,
+            "fps_min": 24,
+            "fps_max": 60,
+            "bitrate_kbps": {
+              "480": 2500,
+              "720": 6000,
+              "1080": 12000,
+              "1440": 18000,
+              "2160": 35000
+            },
+            "high_fps_multiplier": 1.5,
+            "max_bitrate_kbps": 25000,
+            "audio_bitrate_kbps": 128,
+            "audio_sample_rate": 48000,
+            "codecs": [
+              "h264",
+              "hevc"
+            ],
+            "preferred_codec": "h264",
+            "containers": [
+              "mp4",
+              "mov"
+            ],
+            "preferred_container": "mp4",
+            "max_size_mb": 4096,
+            "min_duration_s": 3,
+            "max_duration_s": 60,
+            "keyframe_seconds": 2,
+            "crf": 18,
+            "hdr": false,
+            "loudness_lufs": -14
+          },
+          "image": {
+            "width": 1080,
+            "height": 1920,
+            "aspect_min": 0.5,
+            "aspect_max": 1.92,
+            "max_width": 4096,
+            "max_height": 4096,
+            "formats": [
+              "jpg",
+              "png"
+            ],
+            "preferred_format": "jpg",
+            "quality": 92,
+            "max_size_mb": 4
+          }
+        }
+      }
+    },
+    "youtube": {
+      "name": "YouTube",
+      "formats": {
+        "standard": {
+          "label": "Standard video",
+          "basis": "official",
+          "verified_on": "2026-12-23",
+          "notes": "Bitrates are YouTube's SDR upload recommendations. HDR uploads are kept in HDR.",
+          "sources": [
+            "https://support.google.com/youtube/answer/1722171"
+          ],
+          "video": {
+            "width": 3840,
+            "height": 2160,
+            "aspect_min": 0.4,
+            "aspect_max": 2.5,
+            "max_width": 7680,
+            "max_height": 7680,
+            "fps_recommended": 30,
+            "fps_min": 10,
+            "fps_max": 60,
+            "bitrate_kbps": {
+              "480": 2500,
+              "720": 5000,
+              "1080": 8000,
+              "1440": 16000,
+              "2160": 45000
+            },
+            "high_fps_multiplier": 1.5,
+            "max_bitrate_kbps": 68000,
+            "audio_bitrate_kbps": 384,
+            "audio_sample_rate": 48000,
+            "codecs": [
+              "h264",
+              "hevc",
+              "vp9",
+              "av1"
+            ],
+            "preferred_codec": "h264",
+            "containers": [
+              "mp4",
+              "mov",
+              "webm"
+            ],
+            "preferred_container": "mp4",
+            "max_size_mb": 262144,
+            "min_duration_s": 0,
+            "max_duration_s": 43200,
+            "keyframe_seconds": 2,
+            "crf": 17,
+            "hdr": true,
+            "loudness_lufs": -14
+          },
+          "image": null
+        },
+        "thumbnail": {
+          "label": "Thumbnail",
+          "basis": "practical",
+          "verified_on": "2026-12-23",
+          "notes": "A 16:9 thumbnail. The 2 MB limit is a conservative choice; check YouTube Studio for your current limit.",
+          "sources": [
+            "https://support.google.com/youtube/answer/72431"
+          ],
+          "video": null,
+          "image": {
+            "width": 1280,
+            "height": 720,
+            "aspect_min": 1.76,
+            "aspect_max": 1.79,
+            "max_width": 3840,
+            "max_height": 2160,
+            "formats": [
+              "jpg",
+              "png"
+            ],
+            "preferred_format": "jpg",
+            "quality": 92,
+            "max_size_mb": 2
+          }
+        }
+      }
+    },
+    "youtube_shorts": {
+      "name": "YouTube Shorts",
+      "formats": {
+        "short": {
+          "label": "Short",
+          "basis": "official",
+          "verified_on": "2026-12-23",
+          "notes": "A Short is square or vertical and at most 3 minutes. Wider videos are padded so they still count as Shorts.",
+          "sources": [
+            "https://support.google.com/youtube/answer/15424877",
+            "https://support.google.com/youtube/answer/1722171"
+          ],
+          "video": {
+            "width": 1080,
+            "height": 1920,
+            "aspect_min": 0.4,
+            "aspect_max": 1.0,
+            "max_width": 4096,
+            "max_height": 4096,
+            "fps_recommended": 30,
+            "fps_min": 10,
+            "fps_max": 60,
+            "bitrate_kbps": {
+              "480": 2500,
+              "720": 5000,
+              "1080": 8000,
+              "1440": 16000,
+              "2160": 45000
+            },
+            "high_fps_multiplier": 1.5,
+            "max_bitrate_kbps": 68000,
+            "audio_bitrate_kbps": 384,
+            "audio_sample_rate": 48000,
+            "codecs": [
+              "h264",
+              "hevc",
+              "vp9",
+              "av1"
+            ],
+            "preferred_codec": "h264",
+            "containers": [
+              "mp4",
+              "mov",
+              "webm"
+            ],
+            "preferred_container": "mp4",
+            "max_size_mb": 262144,
+            "min_duration_s": 0,
+            "max_duration_s": 180,
+            "keyframe_seconds": 2,
+            "crf": 17,
+            "hdr": true,
+            "loudness_lufs": -14
+          },
+          "image": null
+        }
+      }
+    },
+    "snapchat": {
+      "name": "Snapchat",
+      "formats": {
+        "stories": {
+          "label": "Stories",
+          "basis": "third_party",
+          "verified_on": "2026-12-23",
+          "notes": "From third-party publishing tools that use Snapchat's API.",
+          "sources": [
+            "https://www.ayrshare.com/docs/media-guidelines/snapchat",
+            "https://support.sproutsocial.com/hc/en-us/articles/46863610868365-Guide-to-Snapchat-Publishing-Stories-and-Spotlights"
+          ],
+          "video": {
+            "width": 1080,
+            "height": 1920,
+            "aspect_min": 0.55,
+            "aspect_max": 0.76,
+            "max_width": 4096,
+            "max_height": 4096,
+            "fps_recommended": 30,
+            "fps_min": 23,
+            "fps_max": 60,
+            "bitrate_kbps": {
+              "480": 2500,
+              "720": 6000,
+              "1080": 12000,
+              "1440": 18000,
+              "2160": 35000
+            },
+            "high_fps_multiplier": 1.5,
+            "max_bitrate_kbps": 25000,
+            "audio_bitrate_kbps": 128,
+            "audio_sample_rate": 48000,
+            "codecs": [
+              "h264"
+            ],
+            "preferred_codec": "h264",
+            "containers": [
+              "mp4"
+            ],
+            "preferred_container": "mp4",
+            "max_size_mb": 500,
+            "min_duration_s": 5,
+            "max_duration_s": 60,
+            "keyframe_seconds": 2,
+            "crf": 18,
+            "hdr": false,
+            "loudness_lufs": -14
+          },
+          "image": {
+            "width": 1080,
+            "height": 1920,
+            "aspect_min": 0.55,
+            "aspect_max": 0.58,
+            "max_width": 4096,
+            "max_height": 4096,
+            "formats": [
+              "jpg",
+              "png"
+            ],
+            "preferred_format": "jpg",
+            "quality": 92,
+            "max_size_mb": 20
+          }
+        },
+        "spotlight": {
+          "label": "Spotlight",
+          "basis": "third_party",
+          "verified_on": "2026-12-23",
+          "notes": "5 to 60 seconds is the recommended range. Up to 300 seconds is reported as accepted.",
+          "sources": [
+            "https://support.sproutsocial.com/hc/en-us/articles/46863610868365-Guide-to-Snapchat-Publishing-Stories-and-Spotlights"
+          ],
+          "video": {
+            "width": 1080,
+            "height": 1920,
+            "aspect_min": 0.55,
+            "aspect_max": 0.76,
+            "max_width": 4096,
+            "max_height": 4096,
+            "fps_recommended": 30,
+            "fps_min": 23,
+            "fps_max": 60,
+            "bitrate_kbps": {
+              "480": 2500,
+              "720": 6000,
+              "1080": 12000,
+              "1440": 18000,
+              "2160": 35000
+            },
+            "high_fps_multiplier": 1.5,
+            "max_bitrate_kbps": 25000,
+            "audio_bitrate_kbps": 128,
+            "audio_sample_rate": 48000,
+            "codecs": [
+              "h264"
+            ],
+            "preferred_codec": "h264",
+            "containers": [
+              "mp4",
+              "mov"
+            ],
+            "preferred_container": "mp4",
+            "max_size_mb": 1024,
+            "min_duration_s": 5,
+            "max_duration_s": 300,
+            "keyframe_seconds": 2,
+            "crf": 18,
+            "hdr": false,
+            "loudness_lufs": -14
+          },
+          "image": null
+        }
+      }
+    },
+    "whatsapp": {
+      "name": "WhatsApp",
+      "formats": {
+        "chat_hd": {
+          "label": "Chat, HD",
+          "basis": "practical",
+          "verified_on": "2026-12-23",
+          "notes": "64 MB per video is WhatsApp's published limit. 720p matches HD mode as reported by third parties.",
+          "sources": [
+            "https://faq.whatsapp.com/823886715479103/",
+            "https://faq.whatsapp.com/453914586839706/"
+          ],
+          "video": {
+            "width": 720,
+            "height": 1280,
+            "aspect_min": 0.1,
+            "aspect_max": 10,
+            "max_width": 4096,
+            "max_height": 4096,
+            "fps_recommended": 30,
+            "fps_min": 10,
+            "fps_max": 60,
+            "bitrate_kbps": {
+              "480": 2000,
+              "720": 4000,
+              "1080": 6000,
+              "1440": 8000,
+              "2160": 12000
+            },
+            "high_fps_multiplier": 1.5,
+            "max_bitrate_kbps": 25000,
+            "audio_bitrate_kbps": 128,
+            "audio_sample_rate": 48000,
+            "codecs": [
+              "h264"
+            ],
+            "preferred_codec": "h264",
+            "containers": [
+              "mp4",
+              "mov"
+            ],
+            "preferred_container": "mp4",
+            "max_size_mb": 64,
+            "min_duration_s": 0,
+            "max_duration_s": 0,
+            "keyframe_seconds": 2,
+            "crf": 20,
+            "hdr": false,
+            "loudness_lufs": -14
+          },
+          "image": {
+            "width": 2048,
+            "height": 2560,
+            "aspect_min": 0.1,
+            "aspect_max": 10,
+            "max_width": 4096,
+            "max_height": 4096,
+            "formats": [
+              "jpg",
+              "png"
+            ],
+            "preferred_format": "jpg",
+            "quality": 90,
+            "max_size_mb": 16
+          }
+        },
+        "chat": {
+          "label": "Chat, standard",
+          "basis": "official",
+          "verified_on": "2026-12-23",
+          "notes": "WhatsApp lists 480p and 64 MB as its default video limits.",
+          "sources": [
+            "https://faq.whatsapp.com/453914586839706/",
+            "https://faq.whatsapp.com/823886715479103/"
+          ],
+          "video": {
+            "width": 480,
+            "height": 854,
+            "aspect_min": 0.1,
+            "aspect_max": 10,
+            "max_width": 4096,
+            "max_height": 4096,
+            "fps_recommended": 30,
+            "fps_min": 10,
+            "fps_max": 60,
+            "bitrate_kbps": {
+              "480": 2000,
+              "720": 4000,
+              "1080": 6000,
+              "1440": 8000,
+              "2160": 12000
+            },
+            "high_fps_multiplier": 1.5,
+            "max_bitrate_kbps": 25000,
+            "audio_bitrate_kbps": 128,
+            "audio_sample_rate": 48000,
+            "codecs": [
+              "h264"
+            ],
+            "preferred_codec": "h264",
+            "containers": [
+              "mp4",
+              "mov"
+            ],
+            "preferred_container": "mp4",
+            "max_size_mb": 64,
+            "min_duration_s": 0,
+            "max_duration_s": 0,
+            "keyframe_seconds": 2,
+            "crf": 21,
+            "hdr": false,
+            "loudness_lufs": -14
+          },
+          "image": {
+            "width": 1200,
+            "height": 1600,
+            "aspect_min": 0.1,
+            "aspect_max": 10,
+            "max_width": 4096,
+            "max_height": 4096,
+            "formats": [
+              "jpg",
+              "png"
+            ],
+            "preferred_format": "jpg",
+            "quality": 88,
+            "max_size_mb": 16
+          }
+        },
+        "status": {
+          "label": "Status",
+          "basis": "official",
+          "verified_on": "2026-12-23",
+          "notes": "90 seconds maximum. WhatsApp says HD is not available for Status.",
+          "sources": [
+            "https://faq.whatsapp.com/823886715479103/",
+            "https://faq.whatsapp.com/453914586839706/"
+          ],
+          "video": {
+            "width": 720,
+            "height": 1280,
+            "aspect_min": 0.5,
+            "aspect_max": 1.92,
+            "max_width": 4096,
+            "max_height": 4096,
+            "fps_recommended": 30,
+            "fps_min": 10,
+            "fps_max": 60,
+            "bitrate_kbps": {
+              "480": 2000,
+              "720": 4000,
+              "1080": 6000,
+              "1440": 8000,
+              "2160": 12000
+            },
+            "high_fps_multiplier": 1.5,
+            "max_bitrate_kbps": 25000,
+            "audio_bitrate_kbps": 128,
+            "audio_sample_rate": 48000,
+            "codecs": [
+              "h264"
+            ],
+            "preferred_codec": "h264",
+            "containers": [
+              "mp4",
+              "mov"
+            ],
+            "preferred_container": "mp4",
+            "max_size_mb": 64,
+            "min_duration_s": 0,
+            "max_duration_s": 90,
+            "keyframe_seconds": 2,
+            "crf": 20,
+            "hdr": false,
+            "loudness_lufs": -14
+          },
+          "image": {
+            "width": 1080,
+            "height": 1920,
+            "aspect_min": 0.5,
+            "aspect_max": 1.92,
+            "max_width": 4096,
+            "max_height": 4096,
+            "formats": [
+              "jpg",
+              "png"
+            ],
+            "preferred_format": "jpg",
+            "quality": 90,
+            "max_size_mb": 16
+          }
+        },
+        "document": {
+          "label": "Send as document",
+          "basis": "official",
+          "verified_on": "2026-12-23",
+          "notes": "Documents are not recompressed by WhatsApp. Limit is 2 GB.",
+          "sources": [
+            "https://faq.whatsapp.com/823886715479103/"
+          ],
+          "video": {
+            "width": 2160,
+            "height": 3840,
+            "aspect_min": 0.1,
+            "aspect_max": 10,
+            "max_width": 4096,
+            "max_height": 4096,
+            "fps_recommended": 30,
+            "fps_min": 1,
+            "fps_max": 60,
+            "bitrate_kbps": {
+              "480": 2500,
+              "720": 6000,
+              "1080": 12000,
+              "1440": 18000,
+              "2160": 35000
+            },
+            "high_fps_multiplier": 1.5,
+            "max_bitrate_kbps": 25000,
+            "audio_bitrate_kbps": 128,
+            "audio_sample_rate": 48000,
+            "codecs": [
+              "h264",
+              "hevc"
+            ],
+            "preferred_codec": "h264",
+            "containers": [
+              "mp4",
+              "mov"
+            ],
+            "preferred_container": "mp4",
+            "max_size_mb": 2048,
+            "min_duration_s": 0,
+            "max_duration_s": 0,
+            "keyframe_seconds": 2,
+            "crf": 18,
+            "hdr": false,
+            "loudness_lufs": -14
+          },
+          "image": {
+            "width": 4096,
+            "height": 4096,
+            "aspect_min": 0.1,
+            "aspect_max": 10,
+            "max_width": 4096,
+            "max_height": 4096,
+            "formats": [
+              "jpg",
+              "png",
+              "webp"
+            ],
+            "preferred_format": "jpg",
+            "quality": 94,
+            "max_size_mb": 2048
+          }
+        }
+      }
+    },
+    "x": {
+      "name": "X",
+      "formats": {
+        "post": {
+          "label": "Post, free account",
+          "basis": "official",
+          "verified_on": "2026-12-23",
+          "notes": "X lists 1280×720 for standard accounts and 1080p for Premium.",
+          "sources": [
+            "https://docs.x.com/x-api/media/quickstart/best-practices"
+          ],
+          "video": {
+            "width": 1280,
+            "height": 720,
+            "aspect_min": 0.34,
+            "aspect_max": 3.0,
+            "max_width": 1280,
+            "max_height": 1280,
+            "fps_recommended": 30,
+            "fps_min": 1,
+            "fps_max": 60,
+            "bitrate_kbps": {
+              "480": 3000,
+              "720": 8000,
+              "1080": 12000,
+              "1440": 18000,
+              "2160": 25000
+            },
+            "high_fps_multiplier": 1.5,
+            "max_bitrate_kbps": 25000,
+            "audio_bitrate_kbps": 128,
+            "audio_sample_rate": 48000,
+            "codecs": [
+              "h264"
+            ],
+            "preferred_codec": "h264",
+            "containers": [
+              "mp4",
+              "mov"
+            ],
+            "preferred_container": "mp4",
+            "max_size_mb": 8192,
+            "min_duration_s": 0.5,
+            "max_duration_s": 1200,
+            "keyframe_seconds": 2,
+            "crf": 18,
+            "hdr": false,
+            "loudness_lufs": -14
+          },
+          "image": {
+            "width": 2048,
+            "height": 2048,
+            "aspect_min": 0.34,
+            "aspect_max": 3.0,
+            "max_width": 4096,
+            "max_height": 4096,
+            "formats": [
+              "jpg",
+              "png",
+              "webp"
+            ],
+            "preferred_format": "jpg",
+            "quality": 92,
+            "max_size_mb": 5
+          }
+        },
+        "post_premium": {
+          "label": "Post, Premium account",
+          "basis": "official",
+          "verified_on": "2026-12-23",
+          "notes": "Up to 125 minutes and 16 GB with X Premium.",
+          "sources": [
+            "https://docs.x.com/x-api/media/quickstart/best-practices"
+          ],
+          "video": {
+            "width": 1920,
+            "height": 1080,
+            "aspect_min": 0.34,
+            "aspect_max": 3.0,
+            "max_width": 1920,
+            "max_height": 1920,
+            "fps_recommended": 30,
+            "fps_min": 1,
+            "fps_max": 60,
+            "bitrate_kbps": {
+              "480": 2500,
+              "720": 6000,
+              "1080": 12000,
+              "1440": 18000,
+              "2160": 35000
+            },
+            "high_fps_multiplier": 1.5,
+            "max_bitrate_kbps": 25000,
+            "audio_bitrate_kbps": 128,
+            "audio_sample_rate": 48000,
+            "codecs": [
+              "h264"
+            ],
+            "preferred_codec": "h264",
+            "containers": [
+              "mp4",
+              "mov"
+            ],
+            "preferred_container": "mp4",
+            "max_size_mb": 16384,
+            "min_duration_s": 0.5,
+            "max_duration_s": 7500,
+            "keyframe_seconds": 2,
+            "crf": 18,
+            "hdr": false,
+            "loudness_lufs": -14
+          },
+          "image": {
+            "width": 4096,
+            "height": 4096,
+            "aspect_min": 0.34,
+            "aspect_max": 3.0,
+            "max_width": 4096,
+            "max_height": 4096,
+            "formats": [
+              "jpg",
+              "png",
+              "webp"
+            ],
+            "preferred_format": "jpg",
+            "quality": 92,
+            "max_size_mb": 5
+          }
+        },
+        "dm": {
+          "label": "Direct message",
+          "basis": "official",
+          "verified_on": "2026-12-23",
+          "notes": "Standard accounts: 140 seconds and 512 MB.",
+          "sources": [
+            "https://docs.x.com/x-api/media/quickstart/best-practices"
+          ],
+          "video": {
+            "width": 1280,
+            "height": 720,
+            "aspect_min": 0.34,
+            "aspect_max": 3.0,
+            "max_width": 1280,
+            "max_height": 1280,
+            "fps_recommended": 30,
+            "fps_min": 1,
+            "fps_max": 60,
+            "bitrate_kbps": {
+              "480": 3000,
+              "720": 6000,
+              "1080": 10000,
+              "1440": 18000,
+              "2160": 25000
+            },
+            "high_fps_multiplier": 1.5,
+            "max_bitrate_kbps": 25000,
+            "audio_bitrate_kbps": 128,
+            "audio_sample_rate": 48000,
+            "codecs": [
+              "h264"
+            ],
+            "preferred_codec": "h264",
+            "containers": [
+              "mp4",
+              "mov"
+            ],
+            "preferred_container": "mp4",
+            "max_size_mb": 512,
+            "min_duration_s": 0.5,
+            "max_duration_s": 140,
+            "keyframe_seconds": 2,
+            "crf": 18,
+            "hdr": false,
+            "loudness_lufs": -14
+          },
+          "image": {
+            "width": 2048,
+            "height": 2048,
+            "aspect_min": 0.34,
+            "aspect_max": 3.0,
+            "max_width": 4096,
+            "max_height": 4096,
+            "formats": [
+              "jpg",
+              "png",
+              "webp"
+            ],
+            "preferred_format": "jpg",
+            "quality": 92,
+            "max_size_mb": 5
+          }
+        }
+      }
+    },
+    "linkedin": {
+      "name": "LinkedIn",
+      "formats": {
+        "feed": {
+          "label": "Feed post",
+          "basis": "official",
+          "verified_on": "2026-12-23",
+          "notes": "Video limits come from LinkedIn Help. The photo size and 5 MB limit come from third-party guides.",
+          "sources": [
+            "https://www.linkedin.com/help/linkedin/answer/a548372",
+            "https://skedsocial.com/blog/linkedin-post-sizes-guide"
+          ],
+          "video": {
+            "width": 1920,
+            "height": 1080,
+            "aspect_min": 0.42,
+            "aspect_max": 2.4,
+            "max_width": 4096,
+            "max_height": 2304,
+            "fps_recommended": 30,
+            "fps_min": 10,
+            "fps_max": 60,
+            "bitrate_kbps": {
+              "480": 2500,
+              "720": 6000,
+              "1080": 12000,
+              "1440": 18000,
+              "2160": 35000
+            },
+            "high_fps_multiplier": 1.5,
+            "max_bitrate_kbps": 30000,
+            "audio_bitrate_kbps": 128,
+            "audio_sample_rate": 48000,
+            "codecs": [
+              "h264",
+              "vp9"
+            ],
+            "preferred_codec": "h264",
+            "containers": [
+              "mp4",
+              "mov",
+              "webm"
+            ],
+            "preferred_container": "mp4",
+            "max_size_mb": 5120,
+            "min_duration_s": 3,
+            "max_duration_s": 900,
+            "keyframe_seconds": 2,
+            "crf": 18,
+            "hdr": false,
+            "loudness_lufs": -14
+          },
+          "image": {
+            "width": 1440,
+            "height": 1800,
+            "aspect_min": 0.8,
+            "aspect_max": 3.0,
+            "max_width": 4096,
+            "max_height": 4096,
+            "formats": [
+              "jpg",
+              "png"
+            ],
+            "preferred_format": "jpg",
+            "quality": 92,
+            "max_size_mb": 5
+          }
+        }
+      }
+    },
+    "telegram": {
+      "name": "Telegram",
+      "formats": {
+        "chat": {
+          "label": "Chat or channel",
+          "basis": "practical",
+          "verified_on": "2026-12-23",
+          "notes": "Telegram recompresses media sent this way. Sizes are practical choices, not a published specification.",
+          "sources": [
+            "https://telegram.org/faq_premium"
+          ],
+          "video": {
+            "width": 1280,
+            "height": 720,
+            "aspect_min": 0.1,
+            "aspect_max": 10,
+            "max_width": 4096,
+            "max_height": 4096,
+            "fps_recommended": 30,
+            "fps_min": 1,
+            "fps_max": 60,
+            "bitrate_kbps": {
+              "480": 2000,
+              "720": 4000,
+              "1080": 8000,
+              "1440": 14000,
+              "2160": 25000
+            },
+            "high_fps_multiplier": 1.5,
+            "max_bitrate_kbps": 25000,
+            "audio_bitrate_kbps": 128,
+            "audio_sample_rate": 48000,
+            "codecs": [
+              "h264"
+            ],
+            "preferred_codec": "h264",
+            "containers": [
+              "mp4",
+              "mov"
+            ],
+            "preferred_container": "mp4",
+            "max_size_mb": 2048,
+            "min_duration_s": 0,
+            "max_duration_s": 0,
+            "keyframe_seconds": 2,
+            "crf": 20,
+            "hdr": false,
+            "loudness_lufs": -14
+          },
+          "image": {
+            "width": 2560,
+            "height": 2560,
+            "aspect_min": 0.1,
+            "aspect_max": 10,
+            "max_width": 4096,
+            "max_height": 4096,
+            "formats": [
+              "jpg",
+              "png"
+            ],
+            "preferred_format": "jpg",
+            "quality": 90,
+            "max_size_mb": 10
+          }
+        },
+        "file": {
+          "label": "Send as file",
+          "basis": "practical",
+          "verified_on": "2026-12-23",
+          "notes": "Files are not recompressed. 2 GB per file, or 4 GB with Premium.",
+          "sources": [
+            "https://telegram.org/faq_premium"
+          ],
+          "video": {
+            "width": 3840,
+            "height": 2160,
+            "aspect_min": 0.1,
+            "aspect_max": 10,
+            "max_width": 4096,
+            "max_height": 4096,
+            "fps_recommended": 30,
+            "fps_min": 1,
+            "fps_max": 60,
+            "bitrate_kbps": {
+              "480": 2500,
+              "720": 6000,
+              "1080": 12000,
+              "1440": 18000,
+              "2160": 35000
+            },
+            "high_fps_multiplier": 1.5,
+            "max_bitrate_kbps": 25000,
+            "audio_bitrate_kbps": 128,
+            "audio_sample_rate": 48000,
+            "codecs": [
+              "h264",
+              "hevc"
+            ],
+            "preferred_codec": "h264",
+            "containers": [
+              "mp4",
+              "mov"
+            ],
+            "preferred_container": "mp4",
+            "max_size_mb": 2048,
+            "min_duration_s": 0,
+            "max_duration_s": 0,
+            "keyframe_seconds": 2,
+            "crf": 18,
+            "hdr": false,
+            "loudness_lufs": -14
+          },
+          "image": {
+            "width": 4096,
+            "height": 4096,
+            "aspect_min": 0.1,
+            "aspect_max": 10,
+            "max_width": 4096,
+            "max_height": 4096,
+            "formats": [
+              "jpg",
+              "png",
+              "webp"
+            ],
+            "preferred_format": "jpg",
+            "quality": 94,
+            "max_size_mb": 2048
+          }
+        }
+      }
+    }
+  }
+}
