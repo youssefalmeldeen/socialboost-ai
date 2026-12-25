@@ -8,6 +8,8 @@ ff -f lavfi -i "$SRC" -f lavfi -i "$TONE" -c:v libx264 -preset veryfast -b:v 30M
 ff -f lavfi -i "testsrc2=s=3840x2160:r=60:d=3" -f lavfi -i "sine=f=300:d=3" -c:v libx265 -preset ultrafast -crf 24 -x265-params log-level=error -pix_fmt yuv420p -tag:v hvc1 -c:a aac 4k60_hevc.mp4
 ff -f lavfi -i "testsrc2=s=1080x1920:r=30:d=5" -f lavfi -i "sine=f=440:r=48000:d=5" -c:v libx264 -preset fast -crf 23 -maxrate 6M -bufsize 6M -pix_fmt yuv420p -c:a aac -b:a 128k ready_reel.mp4
 ff -f lavfi -i "testsrc2=s=1280x720:r=30:d=4" -c:v libx264 -preset veryfast -pix_fmt yuv420p t.mp4 && ff -display_rotation 90 -i t.mp4 -c copy rotated.mov && rm t.mp4
+# Portrait clip stored sideways, as phones do, with a white circle to reveal any stretching.
+ff -f lavfi -i "color=c=0x203040:s=1920x1080:r=30:d=4,format=gray,geq=lum='if(lt(hypot(X-960,Y-540),300),235,60)',format=yuv420p" -c:v libx264 -preset veryfast -b:v 20M t.mp4 && ff -display_rotation 270 -i t.mp4 -c copy portrait_circle.mov && rm t.mp4
 ff -f lavfi -i "testsrc2=s=1920x800:r=24:d=4,pad=1920:1080:0:140" -c:v libx264 -preset veryfast -pix_fmt yuv420p bars.mp4
 ff -f lavfi -i "testsrc2=s=1920x1080:r=30:d=3" -vf "scale=out_color_matrix=bt709,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv,zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt2020:t=smpte2084:m=bt2020nc:r=tv,format=yuv420p10le" -c:v libx265 -preset ultrafast -crf 20 -x265-params "log-level=error:colorprim=bt2020:transfer=smpte2084:colormatrix=bt2020nc" -color_primaries bt2020 -color_trc smpte2084 -colorspace bt2020nc -tag:v hvc1 hdr10.mov
 ff -f lavfi -i "testsrc2=s=640x360:r=15:d=4" -f lavfi -i "sine=f=300:r=22050:d=4,volume=0.15" -c:v libvpx-vp9 -deadline realtime -cpu-used 8 -b:v 600k -c:a libopus small_15fps.webm

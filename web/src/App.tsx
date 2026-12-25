@@ -65,7 +65,12 @@ function App() {
       reset({ name: "queue", ids });
     } catch (e: any) { toast(e.message); }
   };
-  const again = (j: Job) => { setItems([{ pick: { file: j.media.file, name: j.media.name, size: j.media.info.size, type: j.media.type }, media: j.media }]); setTarget({ p: j.platform, f: j.format }); setOptions(j.options); reset({ name: "media" }, { name: "plan" }); };
+  const again = (j: Job) => {
+    const pick = { file: j.media.file, name: j.media.name, size: j.media.info.size, type: j.media.type };
+    setTarget({ p: j.platform, f: j.format }); setOptions(j.options);
+    if (j.media.kind === "video" && !j.media.info.shapeChecked) { setItems([]); void add([pick]); return; } // measured by an older version that could get portrait clips wrong
+    setItems([{ pick, media: j.media }]); reset({ name: "media" }, { name: "plan" });
+  };
   const running = jobs.filter((j) => j.status === "running" || j.status === "queued");
   const tab = route.name === "settings" ? "settings" : route.name.startsWith("profile") ? "profiles" : "home";
 

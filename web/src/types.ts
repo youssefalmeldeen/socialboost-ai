@@ -27,7 +27,7 @@ export type Info = {
   // image
   rotated: boolean; alpha: boolean; srgb: boolean; animated: boolean;
   // analysis
-  metrics: Metrics | null; bars: Bars | null; focus: [number, number]; levels: [number, number][];
+  shapeChecked?: boolean; metrics: Metrics | null; bars: Bars | null; focus: [number, number]; levels: [number, number][];
 };
 export type Assessment = { score: number; grade: string; reasons: string[] };
 export type Suggestion = { key: EnhKey; why: string };

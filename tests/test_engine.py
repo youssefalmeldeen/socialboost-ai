@@ -89,6 +89,14 @@ with sync_playwright() as pw:
     if r: v, *_ = ffp(r["path"]); check("manual settings obeyed", (v["codec_name"], v["codec_tag_string"], v["avg_frame_rate"], v["width"], v["height"]) == ("hevc", "hvc1", "24/1", 1080, 1920), (v["codec_name"], v["codec_tag_string"], v["avg_frame_rate"], v["width"], v["height"]))
     r = run("rotated.mov", "tiktok/video", always_encode=True, auto=False)
     if r: v, *_ = ffp(r["path"]); check("phone rotation applied to pixels", (v["width"], v["height"]) == (720, 1280) and not v.get("side_data_list"), (v["width"], v["height"]))
+    for hidden in (True, False):
+        phone.hide_rotation = hidden
+        for target in ("whatsapp/status", "instagram/reels", "x/post"):
+            r = run("portrait_circle.mov", target)
+            if r:
+                im = rgb(r["path"]); w = im[..., 0] > 150; ys, xs = np.where(w); h, wd = im.shape[:2]
+                check(f"portrait phone clip isn't stretched (rotation {'missing' if hidden else 'given'})", h > wd and abs((xs.max() - xs.min()) / (ys.max() - ys.min()) - 1) < .03, (wd, h, round((xs.max() - xs.min()) / (ys.max() - ys.min()), 3)))
+    phone.hide_rotation = False
     r = run("bars.mp4", "x/post_premium", crop_bars=True)
     if r: check("black bars found and removed", r["info"]["bars"] and (r["r"]["width"], r["r"]["height"]) == (1920, 800), (r["info"]["bars"], r["r"]["height"]))
     r = run("hdr10.mov", "instagram/reels")

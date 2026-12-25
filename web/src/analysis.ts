@@ -166,6 +166,24 @@ export function suggest(i: Info): Suggestion[] {
   return out;
 }
 
+/**
+ * A decoded frame shows the shape people really see. Phones store portrait clips sideways with a rotation note,
+ * and that note can be missing from the probe output, so the frame always wins. Otherwise the picture gets squeezed.
+ */
+export function fixShape(i: Info, seen: number): void {
+  i.shapeChecked = true;
+  const off = (a: number, b: number) => Math.abs(Math.log(a / b));
+  if (off(seen, i.width / i.height) < 0.03) return;
+  if (off(seen, i.height / i.width) < 0.03) {
+    const h = Math.round(i.width / i.sar);
+    i.width = Math.round(i.height / i.sar); i.height = h; i.sar = 1 / i.sar;
+    i.rotation ||= 90;
+  } else {
+    const w = Math.round(i.height * seen);
+    i.sar *= w / i.width; i.width = w;
+  }
+}
+
 export async function analyze(p: Picked): Promise<Media> {
   const id = p.file.replace(/\..*$/, ""), thumb = `${id}-thumb.jpg`, kind = p.type in DEMUX ? "video" : "image";
   let info: Info;
@@ -176,6 +194,7 @@ export async function analyze(p: Picked): Promise<Media> {
       try { await frame(p.file, p.type, info, info.duration * t, names[n], 720); frames.push(await pixels(names[n])); } catch (e) { if (n === 3 && !frames.length) throw e; }
     }
     await frame(p.file, p.type, info, info.duration * 0.35, thumb, 720);
+    if (frames.length) fixShape(info, frames[0].width / frames[0].height);
     if (frames.length) Object.assign(info, measure(frames));
     // Shrinking a frame hides its noise, so noise is measured on a full-size piece.
     const piece = `${id}-n.jpg`;

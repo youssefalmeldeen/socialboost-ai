@@ -22,6 +22,8 @@ def sniff(p: Path) -> str:
 
 
 class Phone:
+    hide_rotation = False
+
     def __init__(self, work: Path, model=False):
         self.work, self.to_pick, self.to_share, self.proc, self.stop = work, [], [], None, False
         self.gallery = work.parent / "gallery"
@@ -106,7 +108,9 @@ class Phone:
         out = self.work / f"probe-{uuid.uuid4().hex}.txt"
         r = subprocess.run(["ffprobe", *self._args(a), "-o", str(out)], capture_output=True, text=True)
         if r.returncode: raise RuntimeError("This video can't be read. It may be damaged or incomplete.")
-        t = out.read_text(); out.unlink(); return t
+        t = out.read_text(); out.unlink()
+        # The FFmpeg library on the phone can leave the rotation out, so tests can do the same.
+        return re.sub(r'"rotation": *-?\d+', '"other": 0', t) if self.hide_rotation else t
 
     def do_cancel(self, a):
         self.stop = True

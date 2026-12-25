@@ -134,6 +134,7 @@ export async function processJob(jobId: string, m: Media, p: Plan, f: FormatSpec
     stage("Checking the result", 0.96, 1);
     const size = await native.size(out);
     const info = p.kind === "video" ? await probe(out, p.container, size) : { ...m.info, ...(await native.imageInfo(out)), size, bars: null };
+    if (p.kind === "video" && p.mode === "copy") { info.width = m.info.width; info.height = m.info.height; } // a copy keeps the original's rotation note
     const same = p.kind === "video" ? await similarity(m, p, out) : null;
     const [heatIn, heatOut] = p.kind === "video" ? [await heat(m.file, m.type, m.info), await heat(out, p.container, info)] : [[], []];
     guard();
