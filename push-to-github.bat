@@ -11,6 +11,9 @@ where git >nul 2>nul
 if errorlevel 1 goto nogit
 if not exist "app\build.gradle" goto wrongfolder
 
+rem After the first push there is nothing to set up on GitHub.
+if exist ".git" goto ready
+
 echo.
 echo This uploads the project to https://github.com/%GH_USER%/%REPO%
 echo.
@@ -21,6 +24,7 @@ echo If you already created it, close the page and continue.
 start "" "https://github.com/new?name=%REPO%"
 pause
 
+:ready
 rem Drives that were moved between computers need this.
 git config --global --get-all safe.directory | findstr /x /c:"*" >nul 2>nul
 if errorlevel 1 set "SAFE=-c safe.directory=*"
@@ -45,6 +49,12 @@ goto push
 git %SAFE% remote add origin "https://github.com/%GH_USER%/%REPO%.git"
 
 :push
+rem Bring in changes made on the GitHub website first, such as the build file.
+git %SAFE% ls-remote --exit-code --heads origin main >nul 2>nul
+if errorlevel 1 goto send
+git %SAFE% pull --rebase origin main
+if errorlevel 1 goto failed
+:send
 git %SAFE% push -u origin main
 if errorlevel 1 goto failed
 
@@ -60,8 +70,7 @@ echo.
 echo The push didn't go through. Usual reasons:
 echo   1. The repository doesn't exist yet, or has a different name.
 echo   2. You are signed in to GitHub with another account.
-echo   3. The repository isn't empty. Delete it on GitHub, create it again
-echo      with nothing in it, then run this file again.
+echo   3. There is no internet connection.
 echo Nothing on GitHub was overwritten.
 pause
 exit /b 1

@@ -52,19 +52,38 @@ final class FFmpeg {
 
     static Result ffmpeg(String[] args) throws IOException { return execute("FFmpegKit", args); }
 
-    /** Output goes to a file, because log callbacks can split or drop long lines. */
+    /**
+     * FFmpegKit never clears the name given with -o, so a second call on the same thread is refused.
+     * The name is kept per thread, so every call gets a thread of its own. If that ever stops working,
+     * the output is read from the log instead.
+     */
     static String ffprobe(String[] args, File out) throws IOException {
         String[] all = new String[args.length + 2];
         System.arraycopy(args, 0, all, 0, args.length);
         all[args.length] = "-o";
         all[args.length + 1] = out.getAbsolutePath();
+        String[] text = new String[1];
+        Thread t = new Thread(() -> {
+            try {
+                if (execute("FFprobeKit", all).code == 0 && out.exists()) text[0] = Files2.text(out);
+            } catch (IOException ignored) {
+                // the log is tried next
+            } finally {
+                Files2.delete(out);
+            }
+        }, "ffprobe");
+        t.start();
         try {
-            Result r = execute("FFprobeKit", all);
-            if (r.code != 0 || !out.exists()) throw new IOException("This video can't be read. It may be damaged or incomplete.");
-            return Files2.text(out);
-        } finally {
-            Files2.delete(out);
+            t.join();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IOException("Cancelled");
         }
+        if (text[0] != null && !text[0].trim().isEmpty()) return text[0];
+        Result r = execute("FFprobeKit", args);
+        if (r.code != 0) throw new IOException("This video can't be read. It may be damaged or incomplete.");
+        int from = r.log.indexOf('{'), to = r.log.lastIndexOf('}');
+        return from >= 0 && to > from ? r.log.substring(from, to + 1) : r.log;
     }
 
     static void cancel() {
